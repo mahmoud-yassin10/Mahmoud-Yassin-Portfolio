@@ -71,6 +71,9 @@ export type SmsFalseDetectionItem = {
   status?: "new" | "reviewing" | "resolved";
   resolutionNote?: string;
   resolvedAt?: Date;
+  /** The user undid this report in the app; kept here for the record. */
+  undone?: boolean;
+  undoneAt?: Date;
 };
 
 export type StudentVerificationItem = {
@@ -202,6 +205,8 @@ const mapSmsFalseDetection = (id: string, data: DocumentData): SmsFalseDetection
   status: data.status ?? "new",
   resolutionNote: data.resolutionNote ? String(data.resolutionNote) : undefined,
   resolvedAt: data.resolvedAt ? toDate(data.resolvedAt) : undefined,
+  undone: data.undone === true,
+  undoneAt: data.undoneAt ? toDate(data.undoneAt) : undefined,
 });
 
 const mapStudentVerification = (id: string, data: DocumentData): StudentVerificationItem => ({
