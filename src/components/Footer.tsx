@@ -21,6 +21,6 @@ export default function Footer() {
       </nav>
       <div className="portfolio-nav-tools"><LanguageToggle /><PortfolioThemeToggle /></div>
     </div>
-    <div className="portfolio-footer-bottom"><p>{t("footer.rights", { year: new Date().getFullYear() })}</p><img className="footer-neural-accent" src={`${base}/images/portfolio/neural-sculpture.webp`} alt="" width="48" height="48" loading="lazy" decoding="async" /><button type="button" className="portfolio-text-link" onClick={() => window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"})}>{lang === "ar" ? "ارجع لفوق" : "Back to top"}<ArrowUp size={16} aria-hidden /></button></div>
+    <div className="portfolio-footer-bottom"><p>{t("footer.rights", { year: new Date().getFullYear() })}</p><a className="portfolio-text-link" href="mailto:mahmoudyassin.dev@gmail.com" dir="ltr">mahmoudyassin.dev@gmail.com</a><img className="footer-neural-accent" src={`${base}/images/portfolio/neural-sculpture.webp`} alt="" width="48" height="48" loading="lazy" decoding="async" /><button type="button" className="portfolio-text-link" onClick={() => window.scrollTo({top:0,behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"})}>{lang === "ar" ? "ارجع لفوق" : "Back to top"}<ArrowUp size={16} aria-hidden /></button></div>
   </footer>;
 }
